@@ -1,0 +1,47 @@
+.Sorting {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  background: rgba(30, 30, 30, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+
+  padding: 20px 25px;
+  gap: 12px;
+  border-radius: 16px;
+
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+  transform: translateY(10%);
+  transform: translateX(-18%);
+  min-width: 220px;
+}
+
+.sorting-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: #f0f0f0;
+  background-color: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sorting-button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sorting-button.selected {
+  background-color: #4caf50;
+  color: white;
+}

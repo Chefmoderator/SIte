@@ -1,0 +1,70 @@
+.footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: #292929;
+  padding: 30px;
+  color: #f0f0f0;
+  flex-wrap: wrap;
+  gap: 20px;
+  cursor: default;
+}
+
+.BriefInfo {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.NameCompany {
+  color: #a1d99b;
+  font-size: 24px;
+}
+
+.description {
+  font-size: 16px;
+  color: #e0e0e0;
+}
+
+.owner {
+  color: #f0f0f0;
+  font-size: 16px;
+}
+
+.OwnerBlock {
+  width: 25%;
+  display: flex;
+  align-items: center;
+}
+
+.MicroMenu {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 20px;
+}
+
+.pages {
+  color: #90c987;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pages:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .BriefInfo,
+  .OwnerBlock,
+  .MicroMenu {
+    width: 100%;
+  }
+}

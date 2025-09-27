@@ -1,0 +1,22 @@
+.badge {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.badge-available {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge-out {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-limited {
+  background-color: #fef3c7;
+  color: #92400e;
+}

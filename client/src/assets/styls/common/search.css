@@ -1,0 +1,113 @@
+/* Контейнер поиска */
+.search {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 100;
+}
+
+/* Поисковая строка (инпут + кнопка) */
+.searchMenu {
+  display: flex;
+  width: 100%;
+  min-width: 320px;
+  max-width: 1000px;
+  height: 48px;
+  margin: 20px auto;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  will-change: transform;
+}
+
+.searchMenu:focus-within {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  transform: scale(1.03);
+}
+
+/* Инпут поиска */
+.search-input {
+  flex: 1;
+  padding: 14px 18px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #222;
+  background-color: transparent;
+}
+
+.search-input::placeholder {
+  color: #999;
+  opacity: 0.7;
+}
+
+/* Кнопка поиска */
+.search-button {
+  padding: 0 20px;
+  border: none;
+  background-color: transparent;
+  color: #222;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.search-button:hover {
+  color: #007BFF;
+  text-decoration: underline;
+}
+
+.searchFilter {
+  max-width: 900x;
+  flex-direction: column;
+  gap: 10px;
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  width: 80%;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  list-style: none;
+  transition: all 0.3s ease;
+}
+.searchFilter:hover {
+    box-shadow: 0px 0px 10px black;
+}
+.searchFilter li {
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.searchFilter li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.searchFilter a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .searchMenu {
+    width: 90%;
+  }
+
+  .searchFilter {
+    width: 90%;
+  }
+}

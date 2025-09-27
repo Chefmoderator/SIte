@@ -1,0 +1,46 @@
+.banner {
+    position: relative;
+    width: 90%;
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto;
+    transition: box-shadow 0.1s ease;
+}
+
+.sliders-container {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.sliders {
+    display: flex;
+    height: 100%;
+}
+
+.Photo-slider {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.Arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: transparent;
+    border: 0px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.Arrow:first-of-type {
+    left: 10px;
+}
+
+.Arrow:last-of-type {
+    right: 10px;
+}
