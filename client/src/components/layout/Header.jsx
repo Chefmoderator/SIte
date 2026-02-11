@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, } from "react-router-dom";
 
 // css
 import "../../assets/styls/layout/Header.css"
@@ -15,13 +15,13 @@ import Category from "../common/Category";
 import Icon from "../common/Icon";
 
 const Header = () => {
+
   const [showCatalog, setShowCataloge] = useState(false);
   const catalogRef = useRef(null);
 
   const toggleCatalog = () => setShowCataloge(prev => !prev);
   const closeCatalog = () => setShowCataloge(false);
 
-  // Клик вне меню
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -40,6 +40,14 @@ const Header = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [showCatalog]);
+
+
+  const [accountStatus, setAccountStatus] = useState("register");
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setAccountStatus(token ? "account" : "register");
+  }, []);
 
   return (
     <div className="header">
@@ -75,7 +83,7 @@ const Header = () => {
         <Link to={"bucket"}>
           <Icon name="bucket" color="white" size={20} className="header photos" />
         </Link>
-        <Link to={"account"}>
+        <Link to={`auth/${accountStatus}`}>
           <Icon name="acount" color="white" size={20} className="header photos"/>
         </Link>
 

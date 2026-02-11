@@ -5,6 +5,7 @@ import photo1 from "../../assets/photos/slider.jpg";
 import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
 
+
 const Card = ({ product }) => {
     const [count, setCount] = useState(1);
     const [shadow, setShadow] = useState("0 4px 12px rgba(0, 0, 0, 0.1)");
@@ -17,8 +18,9 @@ const Card = ({ product }) => {
 
     const changeQty = (delta) => {
         setCount((prev) => Math.max(1, prev + delta));
+        console.log(count)
     };
-
+    
     const handleMouseMove = (e) => {
         const card = e.currentTarget;
         const rect = card.getBoundingClientRect();
@@ -44,6 +46,108 @@ const Card = ({ product }) => {
         setShadow("0 4px 12px rgba(0, 0, 0, 0.1)");
     };
 
+    async function getSeeds() {
+        try {
+            const res = await fetch("http://127.0.0.1:8000/seeds/");  
+            const data = await res.json();
+            return data
+        } catch (error) {
+            console.log("Ошибка запроса:", error);
+            return []
+        }
+    };
+
+    const addProductsToFavorite = async (e) => {
+        try {
+            const seeds = await getSeeds()
+            const seed = seeds.find(item => item.name === e)
+
+            if (!seed) {
+                console.log("Товар не найден:", e);
+                return;
+            }
+
+            const favorite = await fetch(`http://127.0.0.1:8000/favorites/add`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization":`Bearer ${localStorage.getItem("token")}`
+
+                },
+                body: JSON.stringify({
+                    seed_id:seed.id
+                })
+            })
+
+            const response = await favorite.json();
+            console.log("Добавлено в избранное:", response);
+            
+        } catch (error){
+            console.log("Ошибка запроса:", error)
+        }
+    }
+
+    const addProductsToComparisons = async (e) => {
+        try {
+            const seeds = await getSeeds()
+            const seed = seeds.find(item => item.name === e)
+
+            if (!seed) {
+                console.log("Товар не найден:", e);
+                return;
+            }
+
+            const Comparisons = await fetch(`http://127.0.0.1:8000/comparisons/add`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization":`Bearer ${localStorage.getItem("token")}`
+
+                },
+                body: JSON.stringify({
+                    seed_id:seed.id,
+                    culture:seed.culture
+                })
+            })
+
+            const response = await Comparisons.json();
+            console.log("Добавлено в порівняння:", response);
+            
+        } catch (error){
+            console.log("Ошибка запроса:", error)
+        }
+    }
+
+    const addProductsToBasket = async (e) => {
+        try {
+            const seeds = await getSeeds()
+            const seed = seeds.find(item => item.name === e)
+
+            if (!seed) {
+                console.log("Товар не найден:", e);
+                return;
+            }
+
+            const basket = await fetch(`http://127.0.0.1:8000/basket/add`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization":`Bearer ${localStorage.getItem("token")}`
+                },
+                body: JSON.stringify({
+                    seed_id:seed.id
+})
+            })
+
+            const response = await basket.json();
+            console.log("Добавлено в кошик:", response);
+            
+        } catch (error){
+            console.log("Ошибка запроса:", error)
+        }
+    }
+    
+
     return (
         <div
             className="card"
@@ -59,6 +163,7 @@ const Card = ({ product }) => {
                     onMouseEnter={() => setHoverScales(true)}
                     onMouseLeave={() => setHoverScales(false)}
                     className="scalesDiv"
+                    onClick={() => addProductsToComparisons(product.name)}
                 >
                     <Icon
                         className="scalesIcon"
@@ -80,6 +185,7 @@ const Card = ({ product }) => {
                     className="heartDiv"
                     onMouseEnter={() => setHoverHeart(true)}
                     onMouseLeave={() => setHoverHeart(false)}
+                    onClick={() => addProductsToFavorite(product.name)}
                 >
                     <Icon
                         className="heartIcon"
@@ -102,7 +208,7 @@ const Card = ({ product }) => {
                     <span>{count}</span>
                     <button onClick={() => changeQty(1)}>+</button>
                 </div>
-                <Button className="bucket">Купить</Button>
+                <Button onClick={() => addProductsToBasket(product.name)} className="bucket">Купить</Button>
             </div>
         </div>
     );
