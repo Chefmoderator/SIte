@@ -1,7 +1,8 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing import Optional
 
 
-class SeedCreate(BaseModel):
+class Seed(BaseModel):
     culture: str
     product_type: str
     sort: str
@@ -18,7 +19,57 @@ class SeedCreate(BaseModel):
     image_path: str
     price: int
 
+class SeedOut(Seed):
+    id: int
+    model_config = {
+        "from_attributes": True
+    }
+
+
 class UserCreate(BaseModel):
+    login: str = Field(..., min_length=3, max_length=50)
+    password: str = Field(..., min_length=6, max_length=128)
+    is_admin: bool = False
+
+class UserUpdate(BaseModel):
+    login: Optional[str] = Field(None, min_length=3, max_length=50)
+    password: Optional[str] = Field(None, min_length=6, max_length=128)
+    is_admin: Optional[bool] = None
+
+class UserOut(BaseModel):
+    id: int
     login: str
-    password: str
     is_admin: bool
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class FavoriteProducts(BaseModel):
+    user_id: int
+    seed_id: int
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class ProductInBasket(BaseModel):
+    user_id: int
+    seed_id: int
+    quantity: Optional[int] = 1
+
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class ProductComparisons(BaseModel):
+    user_id: int
+    seed_id: int
+    culture: str
+
+    model_config = {
+        "from_attributes": True
+    }

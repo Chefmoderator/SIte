@@ -1,10 +1,10 @@
 from fastapi import FastAPI
-from routers import seeds, users
+from fastapi.middleware.cors import CORSMiddleware
+from routers import seeds, users, favorites, basket, comparisons
 from data.db import create_all_tables
 
-app = FastAPI()
+app = FastAPI(title="Seed Shop API")
 
-from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
@@ -15,9 +15,11 @@ app.add_middleware(
 )
 
 
-
 app.include_router(seeds.router)
 app.include_router(users.router)
+app.include_router(favorites.router)
+app.include_router(basket.router)
+app.include_router(comparisons.router)
 
 @app.post("/create_tables")
 async def create_tables():
