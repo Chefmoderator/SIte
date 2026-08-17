@@ -6,7 +6,9 @@
     align-items: center;
     text-align: center;
     padding: 0 20px;
+    gap: 20px;
     min-height: 25px;
+
 }
 
 .header .logo {
@@ -30,6 +32,23 @@
     cursor: pointer;
 }
 
+.header .right-menu .menuItem {
+    position: relative;
+    padding: 0px;
+}
+
+.header .right-menu .menuItem .authPopover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 7px);
+
+    transform: translateX(6%);
+}
+
+.header .right-menu .menuItem:hover .authPopover {
+    display: block;
+}
+
 .header .Category {
     position: relative;
     display: inline-block;
@@ -44,6 +63,8 @@
     font-size: 15px;
     border-radius: 10px;
     color: black;
+    gap: 5%;
+
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -55,11 +76,18 @@
 .header .languge-block {
     cursor: pointer;
     border: none;
-    color: white;
+    color: rgb(255, 255, 255);
     background: transparent;
     padding: 5px 10px;
     font-size: 14px;
+    outline: none;
 }
+
+.header .languge-block option {
+    background: #292929;
+
+}
+
 
 @media (max-width: 768px) {
     .header {

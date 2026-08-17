@@ -1,4 +1,4 @@
-/* Контейнер поиска */
+
 .search {
   position: relative;
   width: 100%;
@@ -8,14 +8,12 @@
   z-index: 100;
 }
 
-/* Поисковая строка (инпут + кнопка) */
 .searchMenu {
   display: flex;
   width: 100%;
   min-width: 320px;
   max-width: 1000px;
   height: 48px;
-  margin: 20px auto;
   align-items: center;
   border-radius: 12px;
   overflow: hidden;
@@ -30,7 +28,7 @@
   transform: scale(1.03);
 }
 
-/* Инпут поиска */
+
 .search-input {
   flex: 1;
   padding: 14px 18px;
@@ -46,7 +44,7 @@
   opacity: 0.7;
 }
 
-/* Кнопка поиска */
+
 .search-button {
   padding: 0 20px;
   border: none;

@@ -1,0 +1,52 @@
+.adminPage {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    background: #f6f6f6;
+}
+
+.adminMain {
+    width: calc(100% - 240px);
+    min-height: 100vh;
+    margin-left: 240px;
+    display: flex;
+    flex-direction: column;
+}
+
+.adminHeader {
+    height: 70px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.adminHeaderTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.adminProfile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.adminContent {
+    flex: 1;
+    padding: 30px;
+    box-sizing: border-box;
+}
+.adminPagespan,span,strong,small,h1,h2,h3,h4,h5,p,td {
+    cursor: default;
+}
+.adminPagespan,button, button span, button span {
+    cursor: pointer;
+}

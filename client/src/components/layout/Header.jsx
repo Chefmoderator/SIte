@@ -13,9 +13,11 @@ import Image from "../common/Image"
 import Search from "../common/Search";
 import Category from "../common/Category";
 import Icon from "../common/Icon";
+import AuthPopover from "../common/AuthPopover";
 
-const Header = () => {
-
+const Header = (statAuth) => {
+  statAuth = statAuth.statAuth
+  console.log(statAuth)
   const [showCatalog, setShowCataloge] = useState(false);
   const catalogRef = useRef(null);
 
@@ -42,13 +44,6 @@ const Header = () => {
   }, [showCatalog]);
 
 
-  const [accountStatus, setAccountStatus] = useState("register");
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    setAccountStatus(token ? "account" : "register");
-  }, []);
-
   return (
     <div className="header">
       <a href="/"><Image className="header logo" src={logo} alt="logo" /></a>
@@ -74,18 +69,33 @@ const Header = () => {
       <Search />
 
       <div className="header right-menu">
-        <Link to={"scales"}>
-          <Icon name="scales" color="white" size={23} className="header photos" />
-        </Link>
-        <Link to={"love"}>
-          <Icon name="heart" color="white" size={22} className="header photos" />
-        </Link>
-        <Link to={"bucket"}>
-          <Icon name="bucket" color="white" size={20} className="header photos" />
-        </Link>
-        <Link to={`auth/${accountStatus}`}>
-          <Icon name="acount" color="white" size={20} className="header photos"/>
-        </Link>
+        <div className="menuItem">
+              <Link to={statAuth ? "scales" : "/auth/login"}>
+              <Icon name="scales" color="white" size={23} className="header photos" />
+            </Link>
+            {!statAuth && <AuthPopover />}
+        </div>
+
+          <div className="menuItem">
+            <Link to={statAuth ? "love" : "/auth/login"}>
+              <Icon name="heart" color="white" size={22} className="header photos" />
+            </Link>
+            {!statAuth && <AuthPopover />}
+        </div>
+
+        <div className="menuItem">
+            <Link to={statAuth ? "bucket" : "/auth/login"}>
+              <Icon name="bucket" color="white" size={20} className="header photos" />
+            </Link>
+            {!statAuth && <AuthPopover />}
+        </div>
+
+        <div className="menuItem">
+            <Link to={statAuth ? "account" : "/auth/login"}>
+              <Icon name="acount" color="white" size={20} className="header photos"/>
+            </Link>
+            {!statAuth && <AuthPopover />}
+        </div>
 
         <select className="header languge-block">
           <option value="">UK</option>

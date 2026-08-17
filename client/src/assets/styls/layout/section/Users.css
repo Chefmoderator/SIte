@@ -1,0 +1,298 @@
+.users {
+    width: 100%;
+}
+
+.usersHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.usersHeader h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: #222;
+}
+
+.usersHeader p {
+    margin: 7px 0 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.usersAddButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.usersAddButton:hover {
+    background: #444;
+}
+
+.usersAddButton span {
+    font-size: 20px;
+    line-height: 14px;
+}
+
+.usersToolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.usersSearch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 350px;
+    height: 42px;
+    padding: 0 13px;
+    background: white;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+}
+
+.usersSearch input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    background: transparent;
+}
+
+.usersSearch input::placeholder {
+    color: #999;
+}
+
+.usersFilter {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    background: white;
+    color: #555;
+    outline: none;
+    cursor: pointer;
+}
+
+.usersTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.usersTable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.usersTable th {
+    padding: 15px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #777;
+    background: #fafafa;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.usersTable td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 13px;
+    color: #444;
+}
+
+.usersTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.usersTable tbody tr:hover {
+    background: #fafafa;
+}
+
+.userId {
+    color: #999;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.userAvatar {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eeeeee;
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.userInfo span {
+    font-weight: 500;
+    color: #222;
+}
+
+.userEmail {
+    color: #666;
+}
+
+.userRole {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #f1f1f1;
+    color: #555;
+    font-size: 11px;
+}
+
+.userRole.admin {
+    background: #eee;
+    color: #222;
+    font-weight: 600;
+}
+
+.userStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.statusDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35a853;
+}
+
+.userStatus.blocked .statusDot {
+    background: #d33;
+}
+
+.userStatus.active {
+    color: #328943;
+}
+
+.userStatus.blocked {
+    color: #c33;
+}
+
+.userActions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.userActionButton {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.userActionButton:hover {
+    background: #f1f1f1;
+}
+
+.userActionButton.delete:hover {
+    background: #fff1f1;
+}
+
+.usersEmpty {
+    height: 150px;
+    text-align: center !important;
+    color: #999 !important;
+}
+
+.usersFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.usersPagination {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.usersPagination button,
+.activePage {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: white;
+}
+
+.usersPagination button {
+    cursor: pointer;
+}
+
+.usersPagination button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.activePage {
+    background: #222;
+    border-color: #222;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .usersHeader {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .usersToolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .usersSearch {
+        width: auto;
+    }
+
+    .usersFilter {
+        width: 100%;
+    }
+}

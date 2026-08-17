@@ -1,0 +1,120 @@
+.authPopover {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 280px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    z-index: 1000;
+}
+
+.authPopover::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    right: 22px;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+.authPopover h4 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+}
+
+.authPopover p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666;
+}
+
+.authPopover-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.authPopover-buttons a {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 42px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.authPopover-login {
+    background: #2e7d32;
+}
+
+.authPopover-login:hover {
+    background: #256628;
+
+
+}
+
+.authPopover-register {
+    border: 2px solid #2e7d32;
+    background: #fff;
+}
+
+.authPopover-register:hover {
+    background: #2e7d32;
+}
+.authPopover-buttons .authPopover-login {
+    color: #fff;
+}
+
+.authPopover-buttons .authPopover-login:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.authPopover-buttons .authPopover-register {
+    color: #2e7d32;
+}
+
+.authPopover-buttons .authPopover-register:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.authPopover.reverse {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.authPopover.reverse::before {
+    left: auto;
+    right: 20px;
+}
+
+.authPopover.right {
+    left: 0;
+    right: auto;
+}
+
+.authPopover.right::before {
+    left: 18px;
+    right: auto;
+}
+
+.authPopover.left {
+    right: 0;
+    left: auto;
+}
+
+.authPopover.left::before {
+    right: 18px;
+    left: auto;
+}

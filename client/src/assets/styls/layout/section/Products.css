@@ -1,0 +1,302 @@
+.products {
+    width: 100%;
+}
+
+.productsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.productsHeader h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: #222;
+}
+
+.productsHeader p {
+    margin: 7px 0 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.productsAddButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.productsAddButton:hover {
+    background: #444;
+}
+
+.productsAddButton span {
+    font-size: 20px;
+    line-height: 14px;
+}
+
+.productsToolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.productsSearch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 350px;
+    height: 42px;
+    padding: 0 13px;
+    background: white;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+}
+
+.productsSearch input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 14px;
+}
+
+.productsSearch input::placeholder {
+    color: #999;
+}
+
+.productsFilter {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    background: white;
+    color: #555;
+    outline: none;
+    cursor: pointer;
+}
+
+.productsTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.productsTable {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.productsTable th {
+    padding: 15px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #777;
+    background: #fafafa;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.productsTable td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 13px;
+    color: #444;
+}
+
+.productsTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.productsTable tbody tr:hover {
+    background: #fafafa;
+}
+
+.productId {
+    color: #999;
+}
+
+.productInfo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.productImage {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #f1f1f1;
+}
+
+.productInfo > span {
+    font-weight: 500;
+    color: #222;
+}
+
+.productCategory {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #f1f1f1;
+    color: #555;
+    font-size: 11px;
+}
+
+.productGroup {
+    color: #777;
+}
+
+.productPrice {
+    color: #222;
+    white-space: nowrap;
+}
+
+.productStock {
+    color: #444;
+}
+
+.productStock.empty {
+    color: #c33;
+}
+
+.productStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.productStatusDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35a853;
+}
+
+.productStatus.out {
+    color: #c33;
+}
+
+.productStatus.out .productStatusDot {
+    background: #d33;
+}
+
+.productStatus.active {
+    color: #328943;
+}
+
+.productActions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.productActionButton {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.productActionButton:hover {
+    background: #f1f1f1;
+}
+
+.productActionButton.delete:hover {
+    background: #fff1f1;
+}
+
+.productsEmpty {
+    height: 150px;
+    text-align: center !important;
+    color: #999 !important;
+}
+
+.productsFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.productsPagination {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.productsPagination button,
+.productsPagination .activePage {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: white;
+}
+
+.productsPagination button {
+    cursor: pointer;
+}
+
+.productsPagination button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.productsPagination .activePage {
+    background: #222;
+    border-color: #222;
+    color: white;
+}
+
+@media (max-width: 800px) {
+    .productsHeader {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .productsToolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .productsSearch {
+        width: auto;
+    }
+
+    .productsFilter {
+        width: 100%;
+    }
+}

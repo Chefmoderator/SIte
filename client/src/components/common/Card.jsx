@@ -1,169 +1,219 @@
 import React, { useState } from "react";
-import Button from "../common/Button.jsx";
+import { Link, useNavigate } from "react-router-dom";
+
+import Button from "../common/Button";
+import Icon from "./Icon";
+import AuthPopover from "./AuthPopover";
+import {useAuth} from "../softwarte/auth/useAuth"
+
 import "../../assets/styls/layout/MainCards.css";
 import photo1 from "../../assets/photos/slider.jpg";
-import { Link } from "react-router-dom";
-import Icon from "./Icon.jsx";
-
 
 const Card = ({ product }) => {
+    const navigate = useNavigate();
+
+    const {isAuth} = useAuth();
     const [count, setCount] = useState(1);
     const [shadow, setShadow] = useState("0 4px 12px rgba(0, 0, 0, 0.1)");
 
     const [hoverScales, setHoverScales] = useState(false);
     const [hoverHeart, setHoverHeart] = useState(false);
+    const [hoverBasket, setHoverBasket] = useState(false);
 
-    const colorScales = hoverScales ? "#D4AF37" : "black";
-    const colorHeart = hoverHeart ? "red" : "black";
+    const [inComparisons, setInComparisons] = useState(false);
+    const [inFavorite, setInFavorite] = useState(false);
+
+    const colorScales =
+        hoverScales || inComparisons ? "#D4AF37" : "black";
+
+    const colorHeart =
+        hoverHeart || inFavorite ? "red" : "black";
+
+    const toggleComparison = async () => {
+        if (!isAuth) {
+            navigate("/auth/login");
+            return;
+        }
+
+        try {
+            if (inComparisons) {
+                await fetch(
+                    `http://127.0.0.1:8000/comparisons/${product.id}`,
+                    {
+                        method: "DELETE",
+                        credentials: "include",
+                    }
+                );
+
+                setInComparisons(false);
+            } else {
+                await fetch(
+                    "http://127.0.0.1:8000/comparisons/",
+                    {
+                        method: "POST",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            seed_id: product.id,
+                        }),
+                    }
+                );
+
+                setInComparisons(true);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const toggleFavorite = async () => {
+        if (!isAuth) {
+            navigate("/auth/login");
+            return;
+        }
+
+        try {
+            if (inFavorite) {
+                await fetch(
+                    `http://127.0.0.1:8000/favorites/${product.id}`,
+                    {
+                        method: "DELETE",
+                        credentials: "include",
+                    }
+                );
+
+                setInFavorite(false);
+            } else {
+                await fetch(
+                    "http://127.0.0.1:8000/favorites/",
+                    {
+                        method: "POST",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            seed_id: product.id,
+                        }),
+                    }
+                );
+
+                setInFavorite(true);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const addProductsToBasket = async () => {
+        if (!isAuth) {
+            navigate("/auth/login");
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:8000/basket/",
+                {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        seed_id: product.id,
+                        quantity: count,
+                    }),
+                }
+            );
+
+            const data = await response.json();
+
+            console.log(data);
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
     const changeQty = (delta) => {
-        setCount((prev) => Math.max(1, prev + delta));
-        console.log(count)
+        setCount((prev) => {
+            const next = prev + delta;
+
+            if (next < 1) return 1;
+
+            if (next > product.stock) {
+                alert(`На складі лише ${product.stock} шт.`);
+                return product.stock;
+            }
+
+            return next;
+        });
     };
-    
+
+    const handleCountChange = (e) => {
+        let value = e.target.value;
+
+        if (value === "") {
+            setCount("");
+            return;
+        }
+
+        value = Number(value);
+
+        if (isNaN(value)) return;
+
+        if (value < 1) value = 1;
+
+        if (value > product.stock) {
+            alert(`На складі лише ${product.stock} шт.`);
+            value = product.stock;
+        }
+
+        setCount(value);
+    };
+
+    const handleBlur = () => {
+        if (count === "" || count < 1) {
+            setCount(1);
+        }
+    };
+
     const handleMouseMove = (e) => {
-        const card = e.currentTarget;
-        const rect = card.getBoundingClientRect();
+        const rect = e.currentTarget.getBoundingClientRect();
 
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const dx = e.clientX - rect.left - rect.width / 2;
+        const dy = e.clientY - rect.top - rect.height / 2;
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const dx = x - centerX;
-        const dy = y - centerY;
-
-        const offsetX = -(dx / 6).toFixed(1);
-        const offsetY = -(dy / 6).toFixed(1);
-
-        const blur = 30;
-
-        setShadow(`${offsetX}px ${offsetY}px ${blur}px rgba(0, 0, 0, 0.3)`);
+        setShadow(
+            `${-(dx / 6).toFixed(1)}px ${-(dy / 6).toFixed(
+                1
+            )}px 30px rgba(0,0,0,.3)`
+        );
     };
 
     const handleMouseLeave = () => {
-        setShadow("0 4px 12px rgba(0, 0, 0, 0.1)");
+        setShadow("0 4px 12px rgba(0,0,0,.1)");
     };
-
-    async function getSeeds() {
-        try {
-            const res = await fetch("http://127.0.0.1:8000/seeds/");  
-            const data = await res.json();
-            return data
-        } catch (error) {
-            console.log("Ошибка запроса:", error);
-            return []
-        }
-    };
-
-    const addProductsToFavorite = async (e) => {
-        try {
-            const seeds = await getSeeds()
-            const seed = seeds.find(item => item.name === e)
-
-            if (!seed) {
-                console.log("Товар не найден:", e);
-                return;
-            }
-
-            const favorite = await fetch(`http://127.0.0.1:8000/favorites/add`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization":`Bearer ${localStorage.getItem("token")}`
-
-                },
-                body: JSON.stringify({
-                    seed_id:seed.id
-                })
-            })
-
-            const response = await favorite.json();
-            console.log("Добавлено в избранное:", response);
-            
-        } catch (error){
-            console.log("Ошибка запроса:", error)
-        }
-    }
-
-    const addProductsToComparisons = async (e) => {
-        try {
-            const seeds = await getSeeds()
-            const seed = seeds.find(item => item.name === e)
-
-            if (!seed) {
-                console.log("Товар не найден:", e);
-                return;
-            }
-
-            const Comparisons = await fetch(`http://127.0.0.1:8000/comparisons/add`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization":`Bearer ${localStorage.getItem("token")}`
-
-                },
-                body: JSON.stringify({
-                    seed_id:seed.id,
-                    culture:seed.culture
-                })
-            })
-
-            const response = await Comparisons.json();
-            console.log("Добавлено в порівняння:", response);
-            
-        } catch (error){
-            console.log("Ошибка запроса:", error)
-        }
-    }
-
-    const addProductsToBasket = async (e) => {
-        try {
-            const seeds = await getSeeds()
-            const seed = seeds.find(item => item.name === e)
-
-            if (!seed) {
-                console.log("Товар не найден:", e);
-                return;
-            }
-
-            const basket = await fetch(`http://127.0.0.1:8000/basket/add`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization":`Bearer ${localStorage.getItem("token")}`
-                },
-                body: JSON.stringify({
-                    seed_id:seed.id
-})
-            })
-
-            const response = await basket.json();
-            console.log("Добавлено в кошик:", response);
-            
-        } catch (error){
-            console.log("Ошибка запроса:", error)
-        }
-    }
-    
 
     return (
-        <div
+                <div
             className="card"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{
                 boxShadow: shadow,
-                transition: "box-shadow 0.1s ease",
+                transition: "box-shadow .1s ease",
             }}
         >
             <div className="macroMenu">
+
                 <div
+                    className="scalesDiv"
                     onMouseEnter={() => setHoverScales(true)}
                     onMouseLeave={() => setHoverScales(false)}
-                    className="scalesDiv"
-                    onClick={() => addProductsToComparisons(product.name)}
+                    onClick={toggleComparison}
                 >
                     <Icon
                         className="scalesIcon"
@@ -171,11 +221,13 @@ const Card = ({ product }) => {
                         size={22}
                         color={colorScales}
                     />
+
+                    {!isAuth && hoverScales && (
+                        <AuthPopover />
+                    )}
                 </div>
 
                 <img
-                    onMouseMove={handleMouseMove}
-                    onMouseLeave={handleMouseLeave}
                     src={photo1}
                     className="CardImage"
                     alt={product.name}
@@ -185,7 +237,7 @@ const Card = ({ product }) => {
                     className="heartDiv"
                     onMouseEnter={() => setHoverHeart(true)}
                     onMouseLeave={() => setHoverHeart(false)}
-                    onClick={() => addProductsToFavorite(product.name)}
+                    onClick={toggleFavorite}
                 >
                     <Icon
                         className="heartIcon"
@@ -193,23 +245,79 @@ const Card = ({ product }) => {
                         size={20}
                         color={colorHeart}
                     />
+
+                    {!isAuth && hoverHeart && (
+                        <AuthPopover />
+                    )}
                 </div>
+
             </div>
 
-            <small className="articul">Артикул: {product.id}</small>
-            <Link to={`/catalog/${product.category}/${product.grop}/${product.name}`}>
+            <small className="articul">
+                Артикул: {product.id}
+            </small>
+
+            <Link
+                to={`/catalog/${product.category}/${product.grop}/${product.name}`}
+            >
                 <h4>{product.name}</h4>
             </Link>
 
             <div className="MacroMenu">
-                <p style={{ cursor: "default" }}>{product.price} ₴</p>
+
+                <p style={{ cursor: "default" }}>
+                    {product.price}₴
+                </p>
+
                 <div className="quantity-controls">
-                    <button onClick={() => changeQty(-1)}>−</button>
-                    <span>{count}</span>
-                    <button onClick={() => changeQty(1)}>+</button>
+
+                    <button
+                        onClick={() => changeQty(-1)}
+                        disabled={count <= 1}
+                    >
+                        −
+                    </button>
+
+                    <input
+                        className="countInput"
+                        type="number"
+                        value={count}
+                        min={1}
+                        max={product.stock}
+                        onChange={handleCountChange}
+                        onBlur={handleBlur}
+                    />
+
+                    <button
+                        onClick={() => changeQty(1)}
+                        disabled={count >= product.stock}
+                    >
+                        +
+                    </button>
+
                 </div>
-                <Button onClick={() => addProductsToBasket(product.name)} className="bucket">Купить</Button>
+
+                <div
+                    className="addToBasket"
+                    onMouseEnter={() => setHoverBasket(true)}
+                    onMouseLeave={() => setHoverBasket(false)}
+                >
+
+                    <Button
+                        onClick={addProductsToBasket}
+                        className="bucket"
+                    >
+                        Купити
+                    </Button>
+
+                    {!isAuth && hoverBasket && (
+                        <AuthPopover />
+                    )}
+
+                </div>
+
             </div>
+
         </div>
     );
 };

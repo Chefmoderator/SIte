@@ -11,10 +11,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-
     width: 280px;
-    height: 380px;
-
+    min-height: 380px;
     padding: 16px;
     border: none;
     border-radius: 12px;
@@ -69,22 +67,44 @@
 }
 
 .quantity-controls button {
-    width: 28px;
-    height: 28px;
-    border: 1px solid #ccc;
-    background-color: #f9f9f9;
+    width: 30px;
+    height: 30px;
+    border: none;
     border-radius: 6px;
+    background: #2e7d32;
+    color: white;
     cursor: pointer;
     font-size: 18px;
     font-weight: bold;
-    line-height: 1;
+    transition: 0.2s;
 }
 
-.quantity-controls span { 
-    min-width: 20px;
-    text-align: center;
-    font-size: 16px;
+.quantity-controls button:hover:not(:disabled) {
+    background: #256628;
 }
+
+.quantity-controls button:disabled {
+    background: #c5c5c5;
+    cursor: not-allowed;
+}
+
+.countInput {
+    width: 55px;
+    height: 30px;
+    text-align: center;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.countInput:focus {
+    border-color: #2e7d32;
+}
+
+
 h4 {
     text-align: center;
     padding-top: 10px;
@@ -132,4 +152,74 @@ h4 {
     border-radius: 50%;
     transition: box-shadow 0.3s ease;
     cursor: pointer;
+}
+
+.MacroMenu .addToBasket {
+    position: relative;
+    display: inline-block;
+}
+
+.macroMenu .scalesDiv,
+.macroMenu .heartDiv{
+    position: absolute;
+}
+
+.macroMenu .scalesDiv .authPopover,
+.macroMenu .heartDiv .authPopover{
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    transform: none;
+    z-index: 1000;
+}
+
+.MacroMenu .addToBasket .authPopover {
+    display: none;
+    position: absolute;
+    top: calc(100% );
+    transform: none;
+    z-index: 1000;
+}
+
+.macroMenu .scalesDiv:hover .authPopover,
+.macroMenu .heartDiv:hover .authPopover,
+.MacroMenu .addToBasket:hover .authPopover  {
+    display: block;
+}
+
+.macroMenu .scalesDiv .authPopover {
+    left: -7px;
+    right: auto;
+}
+
+.macroMenu .scalesDiv .authPopover::before {
+    left: 18px;
+    right: auto;
+}
+
+.macroMenu .heartDiv .authPopover{
+    right: -8px;
+    left: auto;
+}
+
+.MacroMenu .addToBasket .authPopover  {
+    right: 3px;
+    left: auto;
+}
+
+.macroMenu .heartDiv .authPopover::before,
+.MacroMenu .addToBasket .authPopover::before {
+    right: 18px;
+    left: auto;
+}
+
+.countInput::-webkit-outer-spin-button,
+.countInput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.countInput[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
 }

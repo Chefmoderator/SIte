@@ -1,34 +1,40 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-// CSS
 import "../../assets/styls/layout/BannerSlider.css";
 
-// Banners
 import Slider from "../../assets/photos/slider.jpg";
 import Slider2 from "../../assets/photos/slider2.jpg";
 import Slider3 from "../../assets/photos/slider3.jpg";
 
-// Components
 import Icon from "../common/Icon";
 import Button from "../common/Button";
 import Image from "../common/Image";
 
 const BannerSlider = () => {
     const banners = [Slider, Slider2, Slider3];
+    const [transitionTimer, setTransitionTimer] = useState(0)
     const [index, setIndex] = useState(0);
     const sliderRef = useRef(null);
 
-    // 👇 добавлено: состояние для тени
     const [shadow, setShadow] = useState("0 4px 12px rgba(0, 0, 0, 0.1)");
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setIndex((index + 1) % banners.length);
+        }, 10000);
+        return () => clearInterval(interval)
+    }, [banners.length])
 
     const handleLeft = () => {
         const newIndex = (index - 1 + banners.length) % banners.length;
         setIndex(newIndex);
+        setTransitionTimer(0);
     };
 
     const handleRight = () => {
         const newIndex = (index + 1) % banners.length;
         setIndex(newIndex);
+        setTransitionTimer(0);
     };
 
     const handleMouseMove = (e) => {
